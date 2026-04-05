@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tera Tera Rasoi</title>
+
+<style>
+body {
+    font-family: Arial;
+    margin:0;
+    background:#f2f2f2;
+}
+
+header {
+    background: linear-gradient(45deg, #e23744, #ff7b54);
+    color: white;
+    text-align: center;
+    padding: 18px;
+}
+
+.logo {font-size: 24px; font-weight: bold;}
+.tagline {font-size: 13px; opacity:0.9;}
+
+.offer {
+    background: gold;
+    text-align:center;
+    padding: 8px;
+    font-weight: bold;
+}
+
+.container {padding:12px;}
+
+.category h2 {
+    margin-top:20px;
+    border-left: 4px solid #e23744;
+    padding-left: 8px;
+}
+
+.item {
+    background:white;
+    border-radius:12px;
+    margin:12px 0;
+    overflow:hidden;
+    box-shadow:0 3px 10px rgba(0,0,0,0.1);
+}
+
+.item img {
+    width:100%;
+    height:140px;
+    object-fit:cover;
+}
+
+.item-content {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:10px;
+}
+
+.price b {color:green;}
+
+input {
+    width:45px;
+    padding:4px;
+}
+
+button {
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border:none;
+    border-radius:6px;
+    font-size:16px;
+    color:white;
+}
+
+.order-btn {background:green;}
+.book-btn {background:#e23744;}
+
+#bill {
+    background:white;
+    margin-top:12px;
+    padding:10px;
+    border-radius:8px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🍽️ Tera Tera Rasoi</div>
+    <div class="tagline">Sab Tera – Serving with Love & Seva</div>
+</header>
+
+<div class="offer">🎉 All Items at 50% Price!</div>
+
+<div class="container">
+
+<!-- VEG -->
+<div class="category">
+<h2>Veg</h2>
+
+<div class="item">
+<img src="https://www.sanjanafeasts.co.uk/wp-content/uploads/2020/01/Restaurant-Style-Shahi-Paneer.jpg.webp">
+<div class="item-content">
+<span>Shahi Paneer<br>Rs 300 → <b>Rs 150</b></span>
+<input type="number" id="v1" value="0">
+</div>
+</div>
+
+<div class="item">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSeTsvqem1keiTbbQ5kdCiSgyU38NJKthAKuoqYQ1Z88gUCGmBoCO5aO-A&s=10">
+<div class="item-content">
+<span>Paneer Butter Masala<br>Rs 250 → <b>Rs 125</b></span>
+<input type="number" id="v2" value="0">
+</div>
+</div>
+
+</div>
+
+<!-- NON VEG -->
+<div class="category">
+<h2>Non Veg</h2>
+
+<div class="item">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR0FWfX_dnWe7OeYqu1fgA-YFmXqAMsimpyVzYckL0Se0f_YZ4sMNi9jRY&s=10">
+<div class="item-content">
+<span>Butter Chicken<br>Rs 400 → <b>Rs 200</b></span>
+<input type="number" id="nv1" value="0">
+</div>
+</div>
+
+</div>
+
+<!-- DESSERT -->
+<div class="category">
+<h2>Dessert</h2>
+
+<div class="item">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRzCEoIEB6_d0EFCAdQ-xVG2sSwtJEIo9UW8emBpaFgX9uaV2p5A9SA7LoJ&s=10">
+<div class="item-content">
+<span>Rasmalai<br>Rs 150 → <b>Rs 75</b></span>
+<input type="number" id="d1" value="0">
+</div>
+</div>
+
+</div>
+
+<!-- BREAD -->
+<div class="category">
+<h2>Bread</h2>
+
+<div class="item">
+<img src="https://fullofplants.com/wp-content/uploads/2023/05/Homemade-Naan-Bread-Restaurant-Style-Vegan-thumb-1-500x375.jpg">
+<div class="item-content">
+<span>Butter Naan<br>Rs 50 → <b>Rs 25</b></span>
+<input type="number" id="b1" value="0">
+</div>
+</div>
+
+</div>
+
+<!-- BEVERAGE -->
+<div class="category">
+<h2>Beverage</h2>
+
+<div class="item">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRXoBHoGE2YoTXrE35PBYmixLK8JYBaTLn_kOqxZjM5rPzyY7U3hOknVxjQ&s=10">
+<div class="item-content">
+<span>Sweet Lassi<br>Rs 80 → <b>Rs 40</b></span>
+<input type="number" id="bev1" value="0">
+</div>
+</div>
+
+</div>
+
+<button class="order-btn" onclick="generateBill()">Generate Bill</button>
+<button class="book-btn" onclick="bookTable()">Book Table</button>
+
+<div id="bill"></div>
+
+</div>
+
+<footer style="text-align:center; padding:10px; font-size:12px;">
+    Powered by Tera Tera Rasoi 🍴
+</footer>
+
+<script>
+function generateBill() {
+    let total = 0;
+    let text = "<h3>Bill</h3>";
+
+    function add(name, qty, price) {
+        if(qty > 0) {
+            let cost = qty * price;
+            text += name + " x " + qty + " = Rs " + cost + "<br>";
+            total += cost;
+        }
+    }
+
+    add("Shahi Paneer", v1.value, 150);
+    add("Paneer Butter Masala", v2.value, 125);
+    add("Butter Chicken", nv1.value, 200);
+    add("Rasmalai", d1.value, 75);
+    add("Butter Naan", b1.value, 25);
+    add("Sweet Lassi", bev1.value, 40);
+
+    text += "<hr><b>Total: Rs " + total + "</b>";
+
+    document.getElementById("bill").innerHTML = text;
+}
+
+function bookTable() {
+    alert("Table Booked Successfully at Tera Tera Rasoi!");
+}
+</script>
+
+</body>
+</html>
